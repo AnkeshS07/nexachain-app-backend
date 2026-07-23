@@ -10,7 +10,12 @@
     "job:roi": "node src/scripts/runRoiJob.js",
     "seed": "node src/scripts/seed.js"
   },
-  "keywords": ["mern", "investment", "referral", "nexachain"],
+  "keywords": [
+    "mern",
+    "investment",
+    "referral",
+    "nexachain"
+  ],
   "license": "MIT",
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -25,6 +30,7 @@
     "morgan": "^1.10.0",
     "nanoid": "^3.3.8",
     "node-cron": "^3.0.3",
+    "swagger-ui-express": "^5.0.1",
     "zod": "^3.24.1"
   },
   "devDependencies": {
@@ -35,8 +41,14 @@
   },
   "jest": {
     "testEnvironment": "node",
-    "testMatch": ["**/tests/**/*.test.js"],
-    "setupFiles": ["<rootDir>/tests/env.js"],
-    "setupFilesAfterEnv": ["<rootDir>/tests/setup.js"]
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ],
+    "setupFiles": [
+      "<rootDir>/tests/env.js"
+    ],
+    "setupFilesAfterEnv": [
+      "<rootDir>/tests/setup.js"
+    ]
   }
 }

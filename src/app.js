@@ -2,8 +2,10 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
+const swaggerUi = require('swagger-ui-express');
 const { env } = require('./config/env');
 const { errorHandler, notFoundHandler } = require('./middleware/errorHandler');
+const { openApiSpec } = require('./docs/openapi');
 
 const authRoutes = require('./routes/auth.routes');
 const investmentRoutes = require('./routes/investment.routes');
@@ -16,7 +18,19 @@ function createApp() {
   const app = express();
 
   app.set('trust proxy', 1);
-  app.use(helmet());
+  app.use(
+    helmet({
+      // Swagger UI needs inline scripts/styles
+      contentSecurityPolicy: {
+        directives: {
+          defaultSrc: ["'self'"],
+          styleSrc: ["'self'", "'unsafe-inline'"],
+          scriptSrc: ["'self'", "'unsafe-inline'"],
+          imgSrc: ["'self'", 'data:', 'https:'],
+        },
+      },
+    })
+  );
   app.use(
     cors({
       origin: env.CLIENT_URL,
@@ -33,6 +47,8 @@ function createApp() {
   app.get('/health', (req, res) => {
     res.json({ success: true, message: 'OK', data: { service: 'nexachain-api' } });
   });
+
+  app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(openApiSpec, { explorer: true }));
 
   app.use('/api/auth', authRoutes);
   app.use('/api/investments', investmentRoutes);

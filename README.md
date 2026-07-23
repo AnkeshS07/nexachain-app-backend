@@ -92,7 +92,7 @@ Second run must **not** double-credit wallets (`skippedDuplicate >= 1`).
 | GET | `/api/admin/test/cron-info` | JWT | Cron info (Test Lab) |
 | POST | `/api/admin/test/run-roi` | JWT | Manual ROI (Test Lab) |
 
-Postman: [postman/Nexachain.postman_collection.json](./postman/Nexachain.postman_collection.json)
+Swagger UI: `/api-docs` (e.g. `https://nexachain-app-backend.onrender.com/api-docs`)
 
 ### Admin ROI example
 
